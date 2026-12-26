@@ -129,3 +129,19 @@ def transferer_quantites(
         # Entrée chez l'agent
         cible[p].quantite_totale += q
     db.flush()
+
+
+
+# Ajoute de la marchandise dans un magasin
+def approvisionner(db: Session, id_magasin: int, id_produit: int, quantite: int) -> None:
+    _controler({id_produit: quantite})
+    stocks = _verrouiller(db, StockMagasin, StockMagasin.id_magasin == id_magasin, [id_produit])
+    # Créer la ligne si le produit est nouveau dans ce magasin
+    if id_produit not in stocks:
+        stocks[id_produit] = StockMagasin(
+            id_magasin=id_magasin, id_produit=id_produit,
+            quantite_totale=0, quantite_reservee=0,
+        )
+        db.add(stocks[id_produit])
+    stocks[id_produit].quantite_totale += quantite
+    db.flush()
