@@ -5,6 +5,7 @@ sqlalchemy
 alembic
 psycopg[binary]
 python-jose[cryptography]
-passlib[bcrypt]
+pwdlib[argon2]
+redis
 python-multipart
 email-validator

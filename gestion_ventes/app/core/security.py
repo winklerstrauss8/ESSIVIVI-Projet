@@ -1,30 +1,30 @@
 from datetime import datetime, timedelta, timezone
 
 from jose import jwt
-from passlib.context import CryptContext
+from pwdlib import PasswordHash
 
 from app.core.config import settings
 
 
-pwd_context = CryptContext(
-    schemes=["bcrypt"],
-    deprecated="auto",
-)
+password_hash = PasswordHash.recommended()
 
 ALGORITHM = "HS256"
 
 
 def hash_password(password: str) -> str:
-    """Hash d'un mot de passe avant son enregistrement."""
-    return pwd_context.hash(password)
+    """Transforme un mot de passe en hash sécurisé."""
+    return password_hash.hash(password)
 
 
 def verify_password(
     plain_password: str,
     hashed_password: str,
 ) -> bool:
-    """Vérifie un mot de passe fourni par rapport à son hash."""
-    return pwd_context.verify(plain_password, hashed_password)
+    """Vérifie un mot de passe avec son hash."""
+    return password_hash.verify(
+        plain_password,
+        hashed_password,
+    )
 
 
 def create_access_token(subject: str) -> str:
