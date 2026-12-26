@@ -1,5 +1,5 @@
 # Date actuelle et calculs trigonométriques
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from math import asin, cos, radians, sin, sqrt
 
 from sqlalchemy import select
@@ -39,10 +39,13 @@ def _a_le_stock(db: Session, id_agent: int, lignes: dict[int, int]) -> bool:
 # Renvoie (id_agent, distance) ou None ; "exclus" sert à la réaffectation
 def agent_le_plus_proche(db: Session, latitude: float, longitude: float,
                          lignes: dict[int, int], exclus: set[int] = frozenset()):
+        # Seules les positions de moins de 10 minutes comptent
+    limite = datetime.now(timezone.utc) - timedelta(minutes=10)
+    requete = select(PositionAgent).where(PositionAgent.date_maj >= limite)
     # Distance de chaque agent, triée du plus proche au plus loin
     candidats = sorted(
         (distance_km(latitude, longitude, p.latitude, p.longitude), p.id_agent)
-        for p in db.scalars(select(PositionAgent))
+        for p in db.scalars(requete)
         if p.id_agent not in exclus
     )
     for distance, id_agent in candidats:
