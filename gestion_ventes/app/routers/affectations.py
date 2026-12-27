@@ -1,3 +1,4 @@
+
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -13,6 +14,12 @@ from app.schemas.affectation import (
 from app.services.affectation_service import (
     assign_agent,
     assign_gestionnaire,
+)
+from app.schemas.user import UserRead
+from app.services.affectation_service import (
+    assign_agent,
+    assign_gestionnaire,
+    list_users_by_magasin,
 )
 
 
@@ -92,3 +99,19 @@ def affecter_agent(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(error),
         ) from error
+
+@router.get(
+    "/magasins/{id_magasin}/utilisateurs",
+    response_model=list[UserRead],
+)
+def get_users_by_magasin(
+    id_magasin: UUID,
+    current_user: User = Depends(
+        require_roles(UserRole.GESTIONNAIRE),
+    ),
+    db: Session = Depends(get_db),
+):
+    return list_users_by_magasin(
+        db,
+        id_magasin,
+    )
