@@ -1,15 +1,22 @@
-from app.dependencies.auth import get_current_user
-from app.models.user import User
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.core.security import create_access_token
 from app.db.session import get_db
+from app.dependencies.auth import get_current_user
+from app.models.user import User
+from app.schemas.otp import OtpMessage, OtpVerify
 from app.schemas.token import Token
 from app.schemas.user import UserCreate, UserLogin, UserRead
+from app.services.email_service import send_otp_email
+from app.services.otp_service import (
+    create_otp,
+    verify_otp,
+)
 from app.services.user_service import (
     authenticate_user,
     create_user,
+    get_user_by_email,
 )
 
 
@@ -50,7 +57,7 @@ def register(
 
 @router.post(
     "/login",
-    response_model=Token,
+    response_model=OtpMessage,
 )
 def login(
     login_data: UserLogin,
@@ -68,6 +75,67 @@ def login(
             detail="E-mail ou mot de passe incorrect.",
         )
 
+    otp, code = create_otp(
+        db,
+        user.user_id,
+        purpose="login",
+    )
+
+    try:
+        send_otp_email(
+            user.email,
+            code,
+        )
+
+        db.commit()
+
+    except RuntimeError as error:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(error),
+        ) from error
+
+    return OtpMessage(
+        message="Un code de vérification a été envoyé par e-mail.",
+    )
+
+
+@router.post(
+    "/verify-otp",
+    response_model=Token,
+)
+def verify_login_otp(
+    otp_data: OtpVerify,
+    db: Session = Depends(get_db),
+):
+    user = get_user_by_email(
+        db,
+        otp_data.email,
+    )
+
+    if user is None or not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Utilisateur invalide.",
+        )
+
+    is_valid = verify_otp(
+        db,
+        user.user_id,
+        otp_data.code,
+        purpose="login",
+    )
+
+    db.commit()
+
+    if not is_valid:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Code OTP invalide, expiré ou déjà utilisé.",
+        )
+
     access_token = create_access_token(
         str(user.user_id),
     )
@@ -76,6 +144,8 @@ def login(
         access_token=access_token,
         token_type="bearer",
     )
+
+
 @router.get(
     "/me",
     response_model=UserRead,
