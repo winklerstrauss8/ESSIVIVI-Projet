@@ -2,6 +2,7 @@
 import asyncio
 from starlette.concurrency import run_in_threadpool
 from app.services import suivi_service
+from app.models.suivi import AccesSuivi
 
 # Outils FastAPI, dont les WebSockets et les tâches de fond
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, WebSocket, WebSocketDisconnect
@@ -61,6 +62,7 @@ async def suivre(websocket: WebSocket, id_agent: int, jeton: str = "",
     if not await run_in_threadpool(_autorise, db, id_agent, jeton):
         await websocket.close(code=1008)
         return
+    commande = await run_in_threadpool(_commande, db, jeton)
     async with diffusion.abonnement(id_agent) as suivant:
         await websocket.accept()
 
@@ -71,6 +73,9 @@ async def suivre(websocket: WebSocket, id_agent: int, jeton: str = "",
                 if not await run_in_threadpool(_autorise, db, id_agent, jeton):
                     await websocket.close(code=1008)
                     return
+                # L'arrivée ne concerne que le client de la commande
+                if message.get("type") == "arrivee" and message["id_commande"] != commande:
+                    continue
                 await websocket.send_json(message)
 
         # Détecte la déconnexion du client
@@ -84,3 +89,22 @@ async def suivre(websocket: WebSocket, id_agent: int, jeton: str = "",
         for tache in restantes:
             tache.cancel()
         await asyncio.gather(*taches, return_exceptions=True)
+
+
+
+# Lit la commande du client puis libère la base
+def _commande(db: Session, jeton: str):
+    commande = suivi_service.commande_du_jeton(db, jeton)
+    db.rollback()
+    return commande
+
+
+# L'agent signale son arrivée
+@router.post("/commandes/{id_commande}/arrivee")
+def arrivee(id_commande: int, taches: BackgroundTasks, db: Session = Depends(get_db)):
+    acces = db.get(AccesSuivi, id_commande)
+    if acces is None:
+        raise HTTPException(404, "Aucune livraison en cours")
+    message = {"type": "arrivee", "id_commande": id_commande}
+    taches.add_task(diffusion.publier, acces.id_agent, message)
+    return message

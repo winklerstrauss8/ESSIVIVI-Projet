@@ -34,3 +34,9 @@ def est_autorise(db: Session, id_agent: int, jeton: str) -> bool:
         AccesSuivi.id_agent == id_agent, AccesSuivi.jeton == jeton
     )
     return db.scalar(requete) is not None
+
+
+
+# Commande à laquelle appartient un jeton
+def commande_du_jeton(db: Session, jeton: str) -> int | None:
+    return db.scalar(select(AccesSuivi.id_commande).where(AccesSuivi.jeton == jeton))

@@ -53,6 +53,16 @@ class _EcranPositionState extends State<EcranPosition> {
     }
   }
 
+  // Prévient le client (TODO : commande réelle)
+  Future<void> arrivee() async {
+    try {
+      final ok = await signalerArrivee(1);
+      noter(ok ? 'Client prévenu de votre arrivée' : 'Aucune livraison en cours');
+    } catch (_) {
+      noter('Serveur injoignable.');
+    }
+  }
+
   // Arrête le GPS en quittant
   @override
   void dispose() {
@@ -71,6 +81,13 @@ class _EcranPositionState extends State<EcranPosition> {
               onPressed: basculer,
               icon: Icon(ecoute == null ? Icons.play_arrow : Icons.stop),
               label: Text(ecoute == null ? 'Partager ma position' : 'Arrêter le partage'),
+            ),
+            const SizedBox(height: 12),
+            // Signale l'arrivée à destination
+            OutlinedButton.icon(
+              onPressed: arrivee,
+              icon: const Icon(Icons.flag),
+              label: const Text('Je suis arrivé'),
             ),
           ]),
         ),

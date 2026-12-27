@@ -23,3 +23,12 @@ Future<void> envoyerPosition(int id, double latitude, double longitude) async {
       .timeout(const Duration(seconds: 8));
   if (reponse.statusCode != 200) throw Exception('Erreur ${reponse.statusCode}');
 }
+
+
+// Signale l'arrivée ; faux si aucune livraison
+Future<bool> signalerArrivee(int idCommande) async {
+  final reponse = await http
+      .post(Uri.parse('$adresse/gps/commandes/$idCommande/arrivee'))
+      .timeout(const Duration(seconds: 8));
+  return reponse.statusCode == 200;
+}
