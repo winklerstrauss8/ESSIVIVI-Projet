@@ -1,3 +1,5 @@
+# Identifiants universels
+from uuid import UUID
 # Date actuelle et calculs trigonométriques
 from datetime import datetime, timedelta, timezone
 from math import asin, cos, radians, sin, sqrt
@@ -18,7 +20,7 @@ def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 # Crée ou remplace la position d'un agent
-def enregistrer(db: Session, id_agent: int, latitude: float, longitude: float) -> PositionAgent:
+def enregistrer(db: Session, id_agent: UUID, latitude: float, longitude: float) -> PositionAgent:
     position = db.get(PositionAgent, id_agent)
     if position is None:
         position = PositionAgent(id_agent=id_agent)
@@ -30,7 +32,7 @@ def enregistrer(db: Session, id_agent: int, latitude: float, longitude: float) -
 
 
 # Vérifie que l'agent possède tout le stock demandé
-def _a_le_stock(db: Session, id_agent: int, lignes: dict[int, int]) -> bool:
+def _a_le_stock(db: Session, id_agent: UUID, lignes: dict[UUID, int]) -> bool:
     requete = select(StockAgent).where(StockAgent.id_agent == id_agent)
     disponibles = {s.id_produit: s.quantite_disponible for s in db.scalars(requete)}
     return all(disponibles.get(p, 0) >= q for p, q in lignes.items())
@@ -38,7 +40,7 @@ def _a_le_stock(db: Session, id_agent: int, lignes: dict[int, int]) -> bool:
 
 # Renvoie (id_agent, distance) ou None ; "exclus" sert à la réaffectation
 def agent_le_plus_proche(db: Session, latitude: float, longitude: float,
-                         lignes: dict[int, int], exclus: set[int] = frozenset()):
+                         lignes: dict[UUID, int], exclus: set[UUID] = frozenset()):
         # Seules les positions de moins de 10 minutes comptent
     limite = datetime.now(timezone.utc) - timedelta(minutes=10)
     requete = select(PositionAgent).where(PositionAgent.date_maj >= limite)

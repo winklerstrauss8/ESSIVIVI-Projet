@@ -1,63 +1,49 @@
-# Outil de test
+from uuid import uuid4
+
 import pytest
-from sqlalchemy import Column, Integer, Table, create_engine, select
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
-# Code à tester
+# Charge tous les vrais modèles
+import app.models  # noqa: F401
 from app.db.base import Base
 from app.models.stock import StockAgent, StockMagasin
 from app.services import stock_service as service
 
-# Versions minimales des tables des autres modules
-for nom, cle in [("magasin", "id_magasin"), ("produit", "id_produit"),
-                 ("agent_commercial", "user_id")]:
-    # Ne pas redéfinir une table existante
-    if nom not in Base.metadata.tables:
-        Table(nom, Base.metadata, Column(cle, Integer, primary_key=True))
+# Identifiants fictifs
+MAGASIN, AGENT, PRODUIT = uuid4(), uuid4(), uuid4()
 
 
-# Base neuve pour chaque test
+# Base neuve avec 100 unités au magasin
 @pytest.fixture
 def db():
-    # SQLite en mémoire
     engine = create_engine("sqlite://")
-    # Créer uniquement les tables de stock
-    Base.metadata.create_all(
-        engine, tables=[StockMagasin.__table__, StockAgent.__table__]
-    )
+    Base.metadata.create_all(engine, tables=[StockMagasin.__table__, StockAgent.__table__])
     with Session(engine, autoflush=False) as session:
-        # Stock de départ : 100 unités au magasin 1
-        session.add(StockMagasin(id_magasin=1, id_produit=1, quantite_totale=100))
+        session.add(StockMagasin(id_magasin=MAGASIN, id_produit=PRODUIT, quantite_totale=100))
         session.commit()
         yield session
 
 
-# Lit l'unique stock agent
-def stock_agent(db):
-    return db.scalars(select(StockAgent)).one()
-
-
-# Transfert, réservation, livraison partielle puis retour
+# Transfert, réservation, livraison partielle, retour
 def test_cycle_complet(db):
-    service.transferer_quantites(db, 1, 1, {1: 40})
-    service.reserver(db, 1, {1: 30})
-    service.consommer(db, 1, {1: 30}, {1: 25})
-    service.reintegrer(db, 1, {1: 5})
-    # 40 - 25 + 5 = 20
-    assert stock_agent(db).quantite_totale == 20
-    assert stock_agent(db).quantite_reservee == 0
+    service.transferer_quantites(db, MAGASIN, AGENT, {PRODUIT: 40})
+    service.reserver(db, AGENT, {PRODUIT: 30})
+    service.consommer(db, AGENT, {PRODUIT: 30}, {PRODUIT: 25})
+    service.reintegrer(db, AGENT, {PRODUIT: 5})
+    stock = db.scalars(select(StockAgent)).one()
+    assert (stock.quantite_totale, stock.quantite_reservee) == (20, 0)
 
 
-# On ne transfère pas plus que le stock du magasin
-def test_transfert_refuse_si_stock_insuffisant(db):
+# Pas plus que le stock du magasin
+def test_transfert_refuse(db):
     with pytest.raises(service.StockError):
-        service.transferer_quantites(db, 1, 1, {1: 101})
+        service.transferer_quantites(db, MAGASIN, AGENT, {PRODUIT: 101})
 
 
-# On ne réserve pas plus que le disponible
-def test_reservation_refusee_au_dela_du_disponible(db):
-    service.transferer_quantites(db, 1, 1, {1: 10})
-    service.reserver(db, 1, {1: 8})
-    # Il ne reste que 2 unités disponibles
+# Pas plus que le disponible
+def test_reservation_refusee(db):
+    service.transferer_quantites(db, MAGASIN, AGENT, {PRODUIT: 10})
+    service.reserver(db, AGENT, {PRODUIT: 8})
     with pytest.raises(service.StockError):
-        service.reserver(db, 1, {1: 3})
+        service.reserver(db, AGENT, {PRODUIT: 3})

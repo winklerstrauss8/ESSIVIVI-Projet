@@ -1,3 +1,5 @@
+# Identifiants universels
+from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -11,7 +13,7 @@ class StockError(Exception):
 
 
 # Refuse une liste vide ou une quantité nulle ou négative
-def _controler(lignes: dict[int, int]) -> None:
+def _controler(lignes: dict[UUID, int]) -> None:
     if not lignes or any(q <= 0 for q in lignes.values()):
         raise StockError("Les quantités doivent être positives.")
 
@@ -33,12 +35,12 @@ def _verrouiller(db: Session, modele, filtre, produits) -> dict:
 
 
 # Raccourci pour les stocks d'un agent
-def _stocks_agent(db: Session, id_agent: int, lignes) -> dict:
+def _stocks_agent(db: Session, id_agent: UUID, lignes) -> dict:
     return _verrouiller(db, StockAgent, StockAgent.id_agent == id_agent, lignes)
 
 
 # Réserve du stock lors de l'affectation d'une commande
-def reserver(db: Session, id_agent: int, lignes: dict[int, int]) -> None:
+def reserver(db: Session, id_agent: UUID, lignes: dict[UUID, int]) -> None:
     _controler(lignes)
     stocks = _stocks_agent(db, id_agent, lignes)
     # Tout vérifier avant de modifier
@@ -53,7 +55,7 @@ def reserver(db: Session, id_agent: int, lignes: dict[int, int]) -> None:
 
 
 # Annule une réservation (réaffectation ou annulation)
-def liberer(db: Session, id_agent: int, lignes: dict[int, int]) -> None:
+def liberer(db: Session, id_agent: UUID, lignes: dict[UUID, int]) -> None:
     _controler(lignes)
     stocks = _stocks_agent(db, id_agent, lignes)
     # On ne libère pas plus que ce qui est réservé
@@ -68,7 +70,7 @@ def liberer(db: Session, id_agent: int, lignes: dict[int, int]) -> None:
 
 # Clôture une livraison, totale ou partielle
 def consommer(
-    db: Session, id_agent: int, commandees: dict[int, int], livrees: dict[int, int]
+    db: Session, id_agent: UUID, commandees: dict[UUID, int], livrees: dict[UUID, int]
 ) -> None:
     _controler(commandees)
     # Tout produit livré doit avoir été commandé
@@ -90,7 +92,7 @@ def consommer(
 
 
 # Remet en stock les retours réutilisables
-def reintegrer(db: Session, id_agent: int, lignes: dict[int, int]) -> None:
+def reintegrer(db: Session, id_agent: UUID, lignes: dict[UUID, int]) -> None:
     _controler(lignes)
     stocks = _stocks_agent(db, id_agent, lignes)
     # L'agent doit déjà connaître ces produits
@@ -103,7 +105,7 @@ def reintegrer(db: Session, id_agent: int, lignes: dict[int, int]) -> None:
 
 # Déplace des quantités d'un magasin vers un agent
 def transferer_quantites(
-    db: Session, id_magasin: int, id_agent: int, lignes: dict[int, int]
+    db: Session, id_magasin: UUID, id_agent: UUID, lignes: dict[UUID, int]
 ) -> None:
     _controler(lignes)
     # Verrouiller le stock du magasin
@@ -133,7 +135,7 @@ def transferer_quantites(
 
 
 # Ajoute de la marchandise dans un magasin
-def approvisionner(db: Session, id_magasin: int, id_produit: int, quantite: int) -> None:
+def approvisionner(db: Session, id_magasin: UUID, id_produit: UUID, quantite: int) -> None:
     _controler({id_produit: quantite})
     stocks = _verrouiller(db, StockMagasin, StockMagasin.id_magasin == id_magasin, [id_produit])
     # Créer la ligne si le produit est nouveau dans ce magasin

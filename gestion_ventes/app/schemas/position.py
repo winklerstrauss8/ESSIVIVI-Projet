@@ -1,10 +1,8 @@
-# Type des dates
 from datetime import datetime
+from uuid import UUID
 
-# Validation des données
 from pydantic import BaseModel, ConfigDict, Field
 
-# Réutilise la ligne {id_produit, quantite}
 from app.schemas.transfert import LigneTransfert
 
 
@@ -17,16 +15,16 @@ class PositionIn(BaseModel):
 # Position renvoyée
 class PositionOut(PositionIn):
     model_config = ConfigDict(from_attributes=True)
-    id_agent: int
+    id_agent: UUID
     date_maj: datetime
 
 
-# Point de livraison et produits demandés
+# Recherche d'un agent
 class RechercheAgent(PositionIn):
     lignes: list[LigneTransfert] = Field(min_length=1)
 
 
 # Agent trouvé
 class AgentProche(BaseModel):
-    id_agent: int
+    id_agent: UUID
     distance_km: float

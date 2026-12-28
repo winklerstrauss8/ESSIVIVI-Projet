@@ -1,39 +1,35 @@
-# Type des dates
 from datetime import datetime
+from uuid import UUID
 
-# Validation des données
 from pydantic import BaseModel, ConfigDict, Field
 
 
 # Ligne reçue
 class LigneTransfert(BaseModel):
-    id_produit: int = Field(gt=0)
+    id_produit: UUID
     quantite: int = Field(gt=0)
 
 
-# Demande de transfert
+# Demande : le gestionnaire vient de la connexion
 class TransfertCreate(BaseModel):
-    id_magasin: int
-    # Provisoire : viendra plus tard de l'utilisateur connecté
-    id_gestionnaire: int
-    id_agent: int
-    # Au moins une ligne
+    id_magasin: UUID
+    id_agent: UUID
     lignes: list[LigneTransfert] = Field(min_length=1)
 
 
 # Ligne renvoyée
 class DetailOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-    id_produit: int
+    id_produit: UUID
     quantite_transferee: int
 
 
 # Transfert renvoyé
 class TransfertOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-    id_transfert: int
-    id_magasin: int
-    id_gestionnaire: int
-    id_agent: int
+    id_transfert: UUID
+    id_magasin: UUID
+    id_gestionnaire: UUID
+    id_agent: UUID
     date_transfert: datetime
     details: list[DetailOut]

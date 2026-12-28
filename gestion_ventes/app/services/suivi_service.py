@@ -1,3 +1,5 @@
+# Identifiants universels
+from uuid import UUID
 # Génération de secrets
 import secrets
 
@@ -8,7 +10,7 @@ from app.models.suivi import AccesSuivi
 
 
 # À appeler au début de la livraison
-def ouvrir_suivi(db: Session, id_commande: int, id_agent: int) -> str:
+def ouvrir_suivi(db: Session, id_commande: UUID, id_agent: UUID) -> str:
     acces = db.get(AccesSuivi, id_commande)
     if acces is None:
         acces = AccesSuivi(id_commande=id_commande)
@@ -21,7 +23,7 @@ def ouvrir_suivi(db: Session, id_commande: int, id_agent: int) -> str:
 
 
 # À appeler à la clôture ou à l'annulation
-def fermer_suivi(db: Session, id_commande: int) -> None:
+def fermer_suivi(db: Session, id_commande: UUID) -> None:
     acces = db.get(AccesSuivi, id_commande)
     if acces is not None:
         db.delete(acces)
@@ -29,7 +31,7 @@ def fermer_suivi(db: Session, id_commande: int) -> None:
 
 
 # Vrai si le jeton donne accès à cet agent
-def est_autorise(db: Session, id_agent: int, jeton: str) -> bool:
+def est_autorise(db: Session, id_agent: UUID, jeton: str) -> bool:
     requete = select(AccesSuivi.id_commande).where(
         AccesSuivi.id_agent == id_agent, AccesSuivi.jeton == jeton
     )
@@ -38,5 +40,5 @@ def est_autorise(db: Session, id_agent: int, jeton: str) -> bool:
 
 
 # Commande à laquelle appartient un jeton
-def commande_du_jeton(db: Session, jeton: str) -> int | None:
+def commande_du_jeton(db: Session, jeton: str) -> UUID | None:
     return db.scalar(select(AccesSuivi.id_commande).where(AccesSuivi.jeton == jeton))

@@ -14,3 +14,9 @@ from app.models.depot import (
     PaymentStatus,
 )
 from app.models.historique_prix import HistoriquePrix
+
+# Modèles du membre 3
+from app.models.position import PositionAgent
+from app.models.stock import StockAgent, StockMagasin
+from app.models.suivi import AccesSuivi
+from app.models.transfert import DetailTransfert, TransfertStock
