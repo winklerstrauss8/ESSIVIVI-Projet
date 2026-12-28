@@ -1,9 +1,27 @@
 from fastapi import FastAPI
 
+from app.routers.auth import router as auth_router
+from app.routers.categories import router as categories_router
+from app.routers.magasins import router as magasins_router
+from app.routers.produits import router as produits_router
+from app.routers.utilisateurs import router as utilisateurs_router
+from app.routers.commandes import router as commandes_router
+from app.routers.affectations import router as affectations_router
+
 app = FastAPI(
     title="ESSIVIVI - Gestion des ventes",
     version="1.0.0",
 )
+
+
+app.include_router(auth_router)
+app.include_router(utilisateurs_router)
+app.include_router(magasins_router)
+app.include_router(categories_router)
+app.include_router(produits_router)
+app.include_router(affectations_router)
+app.include_router(commandes_router)
+
 
 
 @app.get("/")
