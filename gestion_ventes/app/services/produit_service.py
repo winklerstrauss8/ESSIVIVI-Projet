@@ -2,7 +2,7 @@ from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-
+from app.services.prix_service import change_product_price
 from app.models.categorie import Categorie
 from app.models.produit import Produit
 from app.schemas.produit import (
@@ -72,6 +72,13 @@ def create_produit(
     db.add(produit)
     db.flush()
     db.refresh(produit)
+    change_product_price(
+        db,
+        produit.id_produit,
+        produit_data.prix_unitaire,
+    )
+
+    db.refresh(produit)
 
     return produit
 
@@ -86,6 +93,17 @@ def update_produit(
     update_data = produit_data.model_dump(
         exclude_unset=True,
     )
+    if "prix_unitaire" in update_data:
+        nouveau_prix = update_data.pop("prix_unitaire")
+
+        if nouveau_prix is None:
+            raise ValueError("Le prix unitaire ne peut pas être vide.")
+
+        change_product_price(
+            db,
+            produit.id_produit,
+            nouveau_prix,
+        )
 
     if "id_categorie" in update_data:
         verify_categorie_exists(
