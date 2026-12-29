@@ -1,366 +1,354 @@
-/* Couleurs */
+/* ===== Couleurs ===== */
 :root {
-    --vert: #0f4c3a;
-    --menthe: #2f9e74;
-    --ambre: #e8a317;
-    --fond: #f3f6f5;
-    --encre: #14231f;
+  --vert: #0f4c3a;
+  --menthe: #2f9e74;
+  --ambre: #e8a317;
+  --fond: #f3f6f5;
+  --encre: #14231f;
 }
 
-/* Base */
+/* ===== Base ===== */
 * {
-    box-sizing: border-box;
-    margin: 0;
+  box-sizing: border-box;
+  margin: 0;
 }
 
 body {
-    display: flex;
-    min-height: 100vh;
-    font: 16px/1.5 Figtree, sans-serif;
-    background: var(--fond);
-    color: var(--encre);
+  display: flex;
+  min-height: 100vh;
+  font: 16px/1.5 Figtree, sans-serif;
+  background: var(--fond);
+  color: var(--encre);
 }
 
 h1,
 h2,
 .marque {
-    font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
 }
 
 h1 {
-    font-size: 2.2rem;
-    margin-bottom: 20px;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
 }
 
 h2 {
-    font-size: 1.2rem;
-    margin: 32px 0 12px;
+  font-size: 1.2rem;
+  margin: 32px 0 12px;
 }
 
 main {
-    flex: 1;
-    padding: 32px;
-    min-width: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
 }
 
 [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
 .lucide {
-    width: 20px;
-    height: 20px;
-    flex: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
 }
 
-/* Barre latérale */
+/* ===== Barre latérale ===== */
 aside {
-    width: 220px;
-    flex: none;
-    background: var(--vert);
-    color: #fff;
-    padding: 24px 14px;
-    overflow: hidden;
-    white-space: nowrap;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 220px;
+  height: 100vh;
+  padding: 24px 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  white-space: nowrap;
+  background: var(--vert);
+  color: #fff;
 }
 
 .anime aside {
-    transition: width .2s;
+  transition: width .2s;
 }
 
 .marque {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    font-size: 1.4rem;
-    padding: 0 12px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 12px 20px;
+  font-size: 1.4rem;
 }
 
 nav a,
-.bascule {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    padding: 11px 12px;
-    margin-bottom: 4px;
-    border-radius: 8px;
-    color: #cfe3dc;
-    text-decoration: none;
+.bascule,
+.sortie {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 4px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #cfe3dc;
+  text-decoration: none;
 }
 
 nav a:hover,
-.bascule:hover {
-    background: #ffffff1f;
-    color: #fff;
+.bascule:hover,
+.sortie:hover {
+  background: #ffffff1f;
+  color: #fff;
 }
 
 nav a.actif {
-    background: #fff;
-    color: var(--vert);
-    font-weight: 600;
+  background: #fff;
+  color: var(--vert);
+  font-weight: 600;
 }
 
 .bascule {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    cursor: pointer;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Déconnexion en bas du menu */
+.sortie {
+  margin-top: auto;
 }
 
 /* Titres qui séparent les groupes */
 .groupe {
-    padding: 0 12px;
-    margin: 22px 0 8px;
-    font-size: .82rem;
-    color: #8fbcae;
+  margin: 22px 0 8px;
+  padding: 0 12px;
+  font-size: .82rem;
+  color: #8fbcae;
 }
 
-/* Menu replié : icônes seules, titres remplacés par un trait */
+/* ===== Menu replié ===== */
 .reduit aside {
-    width: 72px;
+  width: 72px;
 }
 
 .reduit .texte {
-    display: none;
+  display: none;
 }
 
 .reduit .groupe {
-    height: 1px;
-    margin: 14px 8px;
-    padding: 0;
-    background: #ffffff40;
+  height: 1px;
+  margin: 14px 8px;
+  padding: 0;
+  background: #ffffff40;
 }
 
-/* Formulaires */
+/* ===== Formulaires ===== */
 .barre {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: end;
-    background: #fff;
-    padding: 16px;
-    border: 1px solid #dde7e3;
-    border-radius: 14px;
-    margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid #dde7e3;
+  border-radius: 14px;
+  background: #fff;
 }
 
 label {
-    display: grid;
-    gap: 4px;
-    font-size: .85rem;
-    font-weight: 600;
+  display: grid;
+  gap: 4px;
+  font-size: .85rem;
+  font-weight: 600;
 }
 
 input,
 select {
-    font: inherit;
-    width: 130px;
-    padding: 8px 10px;
-    border: 1px solid #c6d5cf;
-    border-radius: 8px;
+  width: 130px;
+  padding: 8px 10px;
+  border: 1px solid #c6d5cf;
+  border-radius: 8px;
+  font: inherit;
 }
 
 .barre button {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    font: 600 .95rem Figtree, sans-serif;
-    padding: 10px 18px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--vert);
-    color: #fff;
-    cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--vert);
+  color: #fff;
+  font: 600 .95rem Figtree, sans-serif;
+  cursor: pointer;
 }
 
 .barre button:hover {
-    background: #176349;
+  background: #176349;
 }
 
 :focus-visible {
-    outline: 3px solid var(--ambre);
-    outline-offset: 2px;
+  outline: 3px solid var(--ambre);
+  outline-offset: 2px;
 }
 
-/* Jauges */
+/* ===== Jauges ===== */
 .grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
 }
 
 .carte-produit {
-    background: #fff;
-    border: 1px solid #dde7e3;
-    border-radius: 14px;
-    padding: 18px;
+  padding: 18px;
+  border: 1px solid #dde7e3;
+  border-radius: 14px;
+  background: #fff;
 }
 
 .carte-produit strong {
-    display: block;
-    font-size: 2rem;
+  display: block;
+  font-size: 2rem;
 }
 
 .jauge {
-    display: flex;
-    height: 12px;
-    margin: 10px 0;
-    border-radius: 99px;
-    overflow: hidden;
-    background: #e3ece8;
+  display: flex;
+  height: 12px;
+  margin: 10px 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e3ece8;
 }
 
 .libre {
-    background: var(--menthe);
+  background: var(--menthe);
 }
 
 .reserve {
-    background: var(--ambre);
+  background: var(--ambre);
 }
 
-/* Tableau et carte */
+/* ===== Tableau et carte ===== */
 .tableau {
-    overflow-x: auto;
-    background: #fff;
-    border: 1px solid #dde7e3;
-    border-radius: 14px;
+  overflow-x: auto;
+  border: 1px solid #dde7e3;
+  border-radius: 14px;
+  background: #fff;
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
+  width: 100%;
+  border-collapse: collapse;
 }
 
 th,
 td {
-    text-align: left;
-    padding: 12px 16px;
-    border-bottom: 1px solid #eaf0ee;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eaf0ee;
+  text-align: left;
 }
 
 #plan {
-    height: 60vh;
-    border-radius: 14px;
+  height: 60vh;
+  border-radius: 14px;
 }
 
-/* Message flottant */
+/* ===== Message flottant ===== */
 #message {
-    display: none;
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 1000;
-    padding: 12px 18px;
-    border-radius: 10px;
-    color: #fff;
-    background: var(--vert);
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  display: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--vert);
+  color: #fff;
 }
 
 #message.erreur {
-    background: #b3372f;
+  background: #b3372f;
 }
 
-/* Page de connexion */
+/* ===== Page de connexion ===== */
 body.page-connexion {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
 .page-connexion main {
-    flex: none;
-    width: 100%;
-    max-width: 380px;
-    padding: 0;
+  flex: none;
+  width: 100%;
+  max-width: 380px;
+  padding: 0;
+  text-align: center;
 }
 
 .page-connexion .barre {
-    flex-direction: column;
-    align-items: stretch;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
 }
 
 .page-connexion input {
-    width: 100%;
+  width: 100%;
 }
 
 .page-connexion .barre button {
-    justify-content: center;
+  justify-content: center;
 }
 
-/* Petits écrans : barre en haut */
-@media (max-width: 700px) {
-    body {
-        flex-direction: column;
-    }
-
-    aside,
-    .reduit aside {
-        width: 100%;
-        padding: 12px;
-    }
-
-    nav {
-        display: flex;
-    }
-
-    .groupe {
-        display: none;
-    }
-
-    .bascule {
-        width: auto;
-    }
-
-    main {
-        padding: 18px;
-    }
-}
-
-/* Barre latérale */
-aside {
-    display: flex;
-    flex-direction: column;
-}
-
-/* Bouton de déconnexion */
-.sortie {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-top: auto;
-    padding: 11px 12px;
-    border-radius: 8px;
-    color: #cfe3dc;
-    text-decoration: none;
-}
-
-.sortie:hover {
-    background: #ffffff1f;
-    color: #fff;
-}
-
-/* Page de connexion */
-.page-connexion main {
-    text-align: center;
-}
-
-.page-connexion .barre {
-    text-align: left;
-}
-
-/* Logo */
 .logo {
-    display: inline-flex;
-    padding: 18px;
-    margin-bottom: 12px;
-    border-radius: 20px;
-    background: var(--vert);
-    color: #fff;
+  display: inline-flex;
+  margin-bottom: 12px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--vert);
+  color: #fff;
 }
 
 .logo .lucide {
-    width: 44px;
-    height: 44px;
+  width: 44px;
+  height: 44px;
+}
+
+/* ===== Petits écrans : barre en haut ===== */
+@media (max-width: 700px) {
+  body {
+    flex-direction: column;
+  }
+
+  aside,
+  .reduit aside {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 12px;
+  }
+
+  nav {
+    display: flex;
+  }
+
+  .groupe {
+    display: none;
+  }
+
+  .bascule {
+    width: auto;
+  }
+
+  .sortie {
+    margin-top: 4px;
+  }
+
+  main {
+    padding: 18px;
+  }
 }

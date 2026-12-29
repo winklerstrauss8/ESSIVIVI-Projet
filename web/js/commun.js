@@ -18,7 +18,8 @@ $("#menu").innerHTML = `
   <div class="marque"><i data-lucide="milk"></i><span class="texte">ESSIVIVI</span></div>
   <button type="button" id="bascule" class="bascule"></button>
   <nav>${groupes.map(([titre, pages]) =>
-    `<p class="groupe"><span class="texte">${titre}</span></p>${pages.map(lien).join("")}`).join("")}</nav>
+    `<p class="groupe"><span class="texte">${titre}</span></p>${pages.map(lien).join("")}`).join("")}
+  </nav>
   <a href="connexion.html" class="sortie" title="Se déconnecter">
     <i data-lucide="log-out"></i><span class="texte">Déconnexion</span></a>`;
 
