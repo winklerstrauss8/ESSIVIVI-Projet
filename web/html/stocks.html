@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stocks | ESSIVIVI</title>
-  <!-- Polices et styles -->
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="../css/style.css?v=4" rel="stylesheet">
+  <link href="../css/style.css?v=6" rel="stylesheet">
 </head>
 <body>
   <!-- Menu rempli par commun.js -->
@@ -16,24 +15,24 @@
     <!-- Consultation -->
     <form id="f-voir" class="barre">
       <label>Lieu<select name="type"><option value="magasins">Magasin</option><option value="agents">Agent</option></select></label>
-      <label>Numéro<input name="id" type="number" min="1" value="1" required></label>
+      <label>Nom<select name="id" required></select></label>
       <button><i data-lucide="search"></i>Afficher</button>
     </form>
     <div id="jauges" class="grille"></div>
     <!-- Approvisionnement -->
-    <h2>Approvisionner un magasin</h2>
+    <h2>Approvisionner mon magasin</h2>
     <form id="f-appro" class="barre">
-      <label>Magasin<input name="magasin" type="number" min="1" required></label>
-      <label>Produit<input name="produit" type="number" min="1" required></label>
+      <label>Magasin<select name="magasin" required></select></label>
+      <label>Produit<select name="produit" required></select></label>
       <label>Quantité<input name="quantite" type="number" min="1" required></label>
       <button><i data-lucide="package-plus"></i>Approvisionner</button>
     </form>
   </main>
   <div id="message" role="status"></div>
-  <!-- Icônes puis scripts -->
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script src="../js/api.js"></script>
-  <script src="../js/commun.js?v=4"></script>
-  <script src="../js/stocks.js"></script>
+  <script src="../js/api.js?v=5"></script>
+  <script src="../js/commun.js?v=5"></script>
+  <script src="../js/listes.js?v=5"></script>
+  <script src="../js/stocks.js?v=5"></script>
 </body>
 </html>

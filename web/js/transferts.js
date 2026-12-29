@@ -1,25 +1,43 @@
+const saisie = $("#f-transfert");
+let magasin;
+let agents = {};
+let produits = {};
+
 // Historique, le plus récent en premier
 async function historique() {
   const liste = await appel("/transferts");
-  $("#historique").innerHTML = liste.reverse().map((t) =>
-    `<tr><td>${t.id_transfert}</td><td>${new Date(t.date_transfert).toLocaleString("fr-FR")}</td>
-     <td>${t.id_magasin}</td><td>${t.id_agent}</td>
-     <td>${t.details.map((d) => `Produit ${d.id_produit} : ${d.quantite_transferee}`).join(", ")}</td></tr>`
-  ).join("");
+  $("#historique").innerHTML = liste.map((t, i) =>
+    `<tr><td>${i + 1}</td><td>${new Date(t.date_transfert).toLocaleString("fr-FR")}</td>
+     <td>${echapper(magasin.nom_magasin)}</td><td>${echapper(agents[t.id_agent] || "Agent inconnu")}</td>
+     <td>${t.details.map((d) =>
+       `${echapper(produits[d.id_produit] || "Produit inconnu")} : ${d.quantite_transferee}`).join(", ")}</td></tr>`
+  ).reverse().join("");
 }
 
 // Nouveau transfert
-formulaire("#f-transfert", async (f) => {
+formulaire("#f-transfert", async () => {
   await appel("/transferts", {
-    id_magasin: lire(f, "magasin"),
-    // Provisoire jusqu'à l'authentification
-    id_gestionnaire: 1,
-    id_agent: lire(f, "agent"),
-    lignes: [{ id_produit: lire(f, "produit"), quantite: lire(f, "quantite") }],
+    id_magasin: magasin.id_magasin,
+    id_agent: saisie.elements.agent.value,
+    lignes: [{
+      id_produit: saisie.elements.produit.value,
+      quantite: Number(saisie.elements.quantite.value),
+    }],
   });
+  saisie.elements.quantite.value = "";
   annoncer("Transfert enregistré");
   await historique();
 });
 
 // Chargement initial
-historique().catch((e) => annoncer(e.message, true));
+(async () => {
+  magasin = await monMagasin();
+  const equipe = await agentsDe(magasin.id_magasin);
+  const catalogue = await appel("/produits/");
+  agents = noms(equipe, "user_id", "nom");
+  produits = noms(catalogue, "id_produit", "libelle");
+  remplir(saisie.elements.magasin, [magasin], "id_magasin", "nom_magasin");
+  remplir(saisie.elements.agent, equipe, "user_id", "nom");
+  remplir(saisie.elements.produit, catalogue, "id_produit", "libelle");
+  await historique();
+})().catch((e) => annoncer(e.message, true));

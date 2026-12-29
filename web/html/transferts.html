@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Transferts | ESSIVIVI</title>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="../css/style.css?v=4" rel="stylesheet">
+  <link href="../css/style.css?v=6" rel="stylesheet">
 </head>
 <body>
   <aside id="menu"></aside>
@@ -13,9 +13,9 @@
     <h1>Transferts</h1>
     <!-- Nouveau transfert -->
     <form id="f-transfert" class="barre">
-      <label>Magasin<input name="magasin" type="number" min="1" required></label>
-      <label>Agent<input name="agent" type="number" min="1" required></label>
-      <label>Produit<input name="produit" type="number" min="1" required></label>
+      <label>Magasin<select name="magasin" required></select></label>
+      <label>Agent<select name="agent" required></select></label>
+      <label>Produit<select name="produit" required></select></label>
       <label>Quantité<input name="quantite" type="number" min="1" required></label>
       <button><i data-lucide="send"></i>Transférer</button>
     </form>
@@ -27,8 +27,9 @@
   </main>
   <div id="message" role="status"></div>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script src="../js/api.js"></script>
-  <script src="../js/commun.js?v=4"></script>
-  <script src="../js/transferts.js"></script>
+  <script src="../js/api.js?v=5"></script>
+  <script src="../js/commun.js?v=5"></script>
+  <script src="../js/listes.js?v=5"></script>
+  <script src="../js/transferts.js?v=5"></script>
 </body>
 </html>

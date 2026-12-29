@@ -7,14 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Style de la carte -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet">
-  <link href="../css/style.css?v=4" rel="stylesheet">
+  <link href="../css/style.css?v=6" rel="stylesheet">
 </head>
 <body>
   <aside id="menu"></aside>
   <main>
     <h1>Agents sur la carte</h1>
     <form id="f-suivre" class="barre">
-      <label>Agent<input name="agent" type="number" min="1" required></label>
+      <label>Agent<select name="agent" required></select></label>
       <button><i data-lucide="locate-fixed"></i>Suivre</button>
     </form>
     <div id="plan"></div>
@@ -22,8 +22,9 @@
   <div id="message" role="status"></div>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="../js/api.js"></script>
-  <script src="../js/commun.js?v=4"></script>
-  <script src="../js/carte.js"></script>
+  <script src="../js/api.js?v=5"></script>
+  <script src="../js/commun.js?v=5"></script>
+  <script src="../js/listes.js?v=5"></script>
+  <script src="../js/carte.js?v=5"></script>
 </body>
 </html>

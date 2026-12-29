@@ -352,3 +352,30 @@ body.page-connexion {
     padding: 18px;
   }
 }
+
+/* Listes avec les noms */
+select {
+  width: 200px;
+}
+
+/* Déconnexion toujours visible en bas à gauche */
+.sortie {
+  position: fixed;
+  bottom: 16px;
+  left: 14px;
+  width: 192px;
+  margin: 0;
+}
+
+.reduit .sortie {
+  width: 44px;
+}
+
+/* Petits écrans : le bouton suit le menu */
+@media (max-width: 700px) {
+  .sortie,
+  .reduit .sortie {
+    position: static;
+    width: auto;
+  }
+}
