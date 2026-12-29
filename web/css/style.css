@@ -371,11 +371,13 @@ select {
   width: 44px;
 }
 
-/* Petits écrans : le bouton suit le menu */
+/* Le bouton reste fixe, y compris sur les petits écrans */
 @media (max-width: 700px) {
   .sortie,
   .reduit .sortie {
-    position: static;
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
     width: auto;
   }
 }
