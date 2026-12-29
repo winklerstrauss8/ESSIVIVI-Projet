@@ -317,3 +317,50 @@ body.page-connexion {
         padding: 18px;
     }
 }
+
+/* Barre latérale */
+aside {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Bouton de déconnexion */
+.sortie {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: auto;
+    padding: 11px 12px;
+    border-radius: 8px;
+    color: #cfe3dc;
+    text-decoration: none;
+}
+
+.sortie:hover {
+    background: #ffffff1f;
+    color: #fff;
+}
+
+/* Page de connexion */
+.page-connexion main {
+    text-align: center;
+}
+
+.page-connexion .barre {
+    text-align: left;
+}
+
+/* Logo */
+.logo {
+    display: inline-flex;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    background: var(--vert);
+    color: #fff;
+}
+
+.logo .lucide {
+    width: 44px;
+    height: 44px;
+}

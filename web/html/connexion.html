@@ -9,20 +9,24 @@
 </head>
 <body class="page-connexion">
   <main>
+    <!-- Logo -->
+    <div class="logo"><i data-lucide="milk"></i></div>
     <h1>ESSIVIVI</h1>
     <!-- Étape 1 : identifiants -->
     <form id="f-login" class="barre">
       <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
       <label>Mot de passe <input name="password" type="password" autocomplete="current-password" required></label>
-      <button>Recevoir le code</button>
+      <button><i data-lucide="log-in"></i> Se connecter</button>
     </form>
     <!-- Étape 2 : code reçu par e-mail -->
     <form id="f-code" class="barre" hidden>
       <label>Code à 6 chiffres <input name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" required></label>
-      <button>Se connecter</button>
+      <button><i data-lucide="check"></i> Valider le code</button>
     </form>
     <p id="info" role="status"></p>
   </main>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>window.lucide?.createIcons();</script>
   <script src="../js/api.js"></script>
   <script src="../js/connexion.js"></script>
 </body>
