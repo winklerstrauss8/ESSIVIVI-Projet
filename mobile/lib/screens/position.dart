@@ -3,7 +3,6 @@ import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 import '../api.dart';
 import '../theme.dart';
-import 'stock_agent.dart';
 
 // Écran de partage de la position
 class EcranPosition extends StatefulWidget {
@@ -15,6 +14,8 @@ class EcranPosition extends StatefulWidget {
 class _EcranPositionState extends State<EcranPosition> {
   // Écoute du GPS, nulle quand le partage est arrêté
   StreamSubscription<Position>? ecoute;
+  // TODO : la commande viendra du module des commandes
+  final commande = TextEditingController();
   String etat = 'Partage arrêté';
 
   // Affiche un message d'état
@@ -45,19 +46,25 @@ class _EcranPositionState extends State<EcranPosition> {
   // Envoie chaque position au serveur
   Future<void> envoyer(Position p) async {
     try {
-      await envoyerPosition(idAgent, p.latitude, p.longitude);
+      await envoyerPosition(p.latitude, p.longitude);
       final h = DateTime.now();
       if (ecoute != null) noter('Position envoyée à ${h.hour}:${h.minute.toString().padLeft(2, '0')}');
+    } on ErreurApi catch (e) {
+      noter(e.message);
     } catch (_) {
       noter('Envoi impossible. Nouvel essai bientôt.');
     }
   }
 
-  // Prévient le client (TODO : commande réelle)
+  // Prévient le client de l'arrivée
   Future<void> arrivee() async {
+    final id = commande.text.trim();
+    if (id.isEmpty) return noter('Saisissez la commande.');
     try {
-      final ok = await signalerArrivee(1);
-      noter(ok ? 'Client prévenu de votre arrivée' : 'Aucune livraison en cours');
+      await signalerArrivee(id);
+      noter('Client prévenu de votre arrivée');
+    } on ErreurApi catch (e) {
+      noter(e.message);
     } catch (_) {
       noter('Serveur injoignable.');
     }
@@ -67,6 +74,7 @@ class _EcranPositionState extends State<EcranPosition> {
   @override
   void dispose() {
     ecoute?.cancel();
+    commande.dispose();
     super.dispose();
   }
 
@@ -74,22 +82,23 @@ class _EcranPositionState extends State<EcranPosition> {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Ma position')),
         body: Center(
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(ecoute == null ? Icons.location_off : Icons.my_location, size: 96, color: vert),
-            Padding(padding: const EdgeInsets.all(20), child: Text(etat, textAlign: TextAlign.center)),
-            FilledButton.icon(
-              onPressed: basculer,
-              icon: Icon(ecoute == null ? Icons.play_arrow : Icons.stop),
-              label: Text(ecoute == null ? 'Partager ma position' : 'Arrêter le partage'),
-            ),
-            const SizedBox(height: 12),
-            // Signale l'arrivée à destination
-            OutlinedButton.icon(
-              onPressed: arrivee,
-              icon: const Icon(Icons.flag),
-              label: const Text('Je suis arrivé'),
-            ),
-          ]),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(children: [
+              Icon(ecoute == null ? Icons.location_off : Icons.my_location, size: 96, color: vert),
+              Padding(padding: const EdgeInsets.all(20), child: Text(etat, textAlign: TextAlign.center)),
+              FilledButton.icon(
+                onPressed: basculer,
+                icon: Icon(ecoute == null ? Icons.play_arrow : Icons.stop),
+                label: Text(ecoute == null ? 'Partager ma position' : 'Arrêter le partage'),
+              ),
+              const SizedBox(height: 24),
+              TextField(controller: commande, decoration: const InputDecoration(labelText: 'Commande (provisoire)')),
+              const SizedBox(height: 12),
+              // Signale l'arrivée à destination
+              OutlinedButton.icon(onPressed: arrivee, icon: const Icon(Icons.flag), label: const Text('Je suis arrivé')),
+            ]),
+          ),
         ),
       );
 }

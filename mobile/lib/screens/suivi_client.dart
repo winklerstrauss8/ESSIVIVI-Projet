@@ -116,7 +116,7 @@ class _SuiviClientState extends State<SuiviClient> {
     couper();
     arrive = false;
     FocusScope.of(context).unfocus();
-    final uri = Uri.parse('${adresse.replaceFirst('http', 'ws')}/gps/agents/${agent.text.trim()}/suivi')
+    final uri = Uri.parse('${adresse.replaceFirst('http', 'ws')}/api/v1/gps/agents/${agent.text.trim()}/suivi')
         .replace(queryParameters: {'jeton': jeton.text.trim()});
     final nouveau = WebSocketChannel.connect(uri);
     canal = nouveau;
