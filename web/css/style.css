@@ -43,6 +43,10 @@ main {
     min-width: 0;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 .lucide {
     width: 20px;
     height: 20px;
@@ -255,6 +259,34 @@ td {
 
 #message.erreur {
     background: #b3372f;
+}
+
+/* Page de connexion */
+body.page-connexion {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.page-connexion main {
+    flex: none;
+    width: 100%;
+    max-width: 380px;
+    padding: 0;
+}
+
+.page-connexion .barre {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.page-connexion input {
+    width: 100%;
+}
+
+.page-connexion .barre button {
+    justify-content: center;
 }
 
 /* Petits écrans : barre en haut */

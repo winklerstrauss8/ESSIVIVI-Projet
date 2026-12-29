@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion - ESSIVIVI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="page-connexion">
+  <main>
+    <h1>ESSIVIVI</h1>
+    <!-- Étape 1 : identifiants -->
+    <form id="f-login" class="barre">
+      <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
+      <label>Mot de passe <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Recevoir le code</button>
+    </form>
+    <!-- Étape 2 : code reçu par e-mail -->
+    <form id="f-code" class="barre" hidden>
+      <label>Code à 6 chiffres <input name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" required></label>
+      <button>Se connecter</button>
+    </form>
+    <p id="info" role="status"></p>
+  </main>
+  <script src="../js/api.js"></script>
+  <script src="../js/connexion.js"></script>
+</body>
+</html>

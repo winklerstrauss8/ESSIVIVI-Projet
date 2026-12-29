@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers.auth import router as auth_router
 from app.routers.categories import router as categories_router
@@ -16,6 +17,13 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# Autorise le site web local à appeler l'API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5500", "http://127.0.0.1:5500"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(auth_router)
 app.include_router(utilisateurs_router)
@@ -27,6 +35,7 @@ app.include_router(commandes_router)
 app.include_router(stocks_router)
 app.include_router(transferts_router)
 app.include_router(gps_router)
+
 
 @app.get("/")
 def accueil():
