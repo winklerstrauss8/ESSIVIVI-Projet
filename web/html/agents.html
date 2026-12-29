@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agents | ESSIVIVI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="../css/style.css?v=7" rel="stylesheet">
+</head>
+<body>
+  <aside id="menu"></aside>
+  <main>
+    <h1>Agents</h1>
+    <!-- Nouvel agent -->
+    <form id="f-agent" class="barre">
+      <label>Nom<input name="nom" minlength="2" required></label>
+      <label>E-mail<input name="email" type="email" required></label>
+      <label>Mot de passe provisoire<input name="password" minlength="8" autocomplete="off" required></label>
+      <button><i data-lucide="user-plus"></i>Créer l'agent</button>
+    </form>
+    <p id="identifiants" role="status"></p>
+    <!-- Agents du magasin -->
+    <h2>Mon équipe</h2>
+    <div class="tableau"><table>
+      <thead><tr><th>Nom</th><th>E-mail</th><th>Mot de passe</th></tr></thead>
+      <tbody id="agents"></tbody>
+    </table></div>
+  </main>
+  <div id="message" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/api.js?v=7"></script>
+  <script src="../js/commun.js?v=7"></script>
+  <script src="../js/listes.js?v=7"></script>
+  <script src="../js/agents.js?v=7"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ const lire = (f, nom) => Number(f.elements[nom].value);
 
 // Groupes du menu : titre, puis pages (fichier, icône, libellé)
 const groupes = [
-  ["Gestion", [["stocks", "warehouse", "Stocks"], ["transferts", "truck", "Transferts"]]],
+  ["Gestion", [["stocks", "warehouse", "Stocks"], ["transferts", "truck", "Transferts"], ["agents", "users", "Agents"]]],
   ["Suivi", [["carte", "map-pin", "Carte"]]],
 ];
 
