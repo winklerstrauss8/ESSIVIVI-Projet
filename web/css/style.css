@@ -1,4 +1,4 @@
-/* ===== Couleurs ===== */
+/* Couleurs */
 :root {
   --vert: #0f4c3a;
   --menthe: #2f9e74;
@@ -7,7 +7,7 @@
   --encre: #14231f;
 }
 
-/* ===== Base ===== */
+/* Base */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -53,7 +53,7 @@ main {
   height: 20px;
 }
 
-/* ===== Barre latérale ===== */
+/* Barre latérale */
 aside {
   position: sticky;
   top: 0;
@@ -129,7 +129,7 @@ nav a.actif {
   color: #8fbcae;
 }
 
-/* ===== Menu replié ===== */
+/* Menu replié */
 .reduit aside {
   width: 72px;
 }
@@ -145,7 +145,7 @@ nav a.actif {
   background: #ffffff40;
 }
 
-/* ===== Formulaires ===== */
+/* Formulaires */
 .barre {
   display: flex;
   flex-wrap: wrap;
@@ -196,7 +196,7 @@ select {
   outline-offset: 2px;
 }
 
-/* ===== Jauges ===== */
+/* Jauges */
 .grille {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -232,7 +232,7 @@ select {
   background: var(--ambre);
 }
 
-/* ===== Tableau et carte ===== */
+/* Tableau et carte */
 .tableau {
   overflow-x: auto;
   border: 1px solid #dde7e3;
@@ -257,7 +257,7 @@ td {
   border-radius: 14px;
 }
 
-/* ===== Message flottant ===== */
+/* Message flottant */
 #message {
   position: fixed;
   right: 20px;
@@ -274,7 +274,7 @@ td {
   background: #b3372f;
 }
 
-/* ===== Page de connexion ===== */
+/* Page de connexion */
 body.page-connexion {
   flex-direction: column;
   align-items: center;
@@ -318,7 +318,7 @@ body.page-connexion {
   height: 44px;
 }
 
-/* ===== Petits écrans : barre en haut ===== */
+/* Petits écrans : barre en haut */
 @media (max-width: 700px) {
   body {
     flex-direction: column;
