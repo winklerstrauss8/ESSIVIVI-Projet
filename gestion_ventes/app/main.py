@@ -11,6 +11,7 @@ from app.routers.affectations import router as affectations_router
 from app.routers.stocks import router as stocks_router
 from app.routers.transferts import router as transferts_router
 from app.routers.gps import router as gps_router
+from app.routers.comptes import router as comptes_router
 
 app = FastAPI(
     title="ESSIVIVI - Gestion des ventes",
@@ -35,6 +36,7 @@ app.include_router(commandes_router)
 app.include_router(stocks_router)
 app.include_router(transferts_router)
 app.include_router(gps_router)
+app.include_router(comptes_router)
 
 
 @app.get("/")

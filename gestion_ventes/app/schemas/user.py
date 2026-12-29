@@ -30,6 +30,7 @@ class UserRead(BaseModel):
     email: EmailStr
     role: UserRole
     is_active: bool
+    doit_changer_mot_de_passe: bool = False
     created_at: datetime
 
 

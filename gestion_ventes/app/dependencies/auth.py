@@ -67,6 +67,13 @@ def require_roles(
                 detail="Permission insuffisante.",
             )
 
+        # Bloque les actions tant que le mot de passe est provisoire
+            if getattr(current_user, "doit_changer_mot_de_passe", False) is True:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Changez d'abord votre mot de passe.",
+                )
+
         return current_user
 
     return role_dependency
